@@ -1,0 +1,36 @@
+project_name: "movie-poster-multitask"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  img_dir: "data/processed/images"
+  train_csv: "data/processed/train.csv"
+  val_csv: "data/processed/val.csv"
+  test_csv: "data/processed/test.csv"
+
+model:
+  backbone: "resnet50"     # resnet50, efficientnet_b0
+  num_genres: 25           # automatically update after preprocessing if needed
+  pretrained: true
+  freeze_backbone: false
+
+training:
+  batch_size: 32
+  num_epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  genre_loss_weight: 1.0
+  score_loss_weight: 0.5
+  optimizer: "adam"
+  scheduler: "reduce_on_plateau"
+
+augmentation:
+  resize: [256, 256]
+  crop_size: 224
+  horizontal_flip: true
+  color_jitter: true
+
+paths:
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  output_dir: "outputs"
